@@ -10,10 +10,10 @@ import java.util.List;
 * 
 */
 
-public class WestFirst {
+public class WestFirst implements PathFinder {
 
-    
-    public List<int[]> findWestFirstPath(int startX, int startY, int destX, int destY, Grid grid) {
+    @Override
+    public List<int[]> findPath(Grid grid, int startX, int startY, int destX, int destY) {
         List<int[]> path = new ArrayList<>();
         int currentX = startX;
         int currentY = startY;

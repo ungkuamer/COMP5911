@@ -11,9 +11,10 @@ import java.util.List;
 * 
 */
 
-public class EastFirst {
+public class EastFirst implements PathFinder {
 
-    public List<int[]> findEastFirstPath(Grid grid, int startX, int startY, int destX, int destY) {
+    @Override
+    public List<int[]> findPath(Grid grid, int startX, int startY, int destX, int destY) {
         List<int[]> path = new ArrayList<>();
         int currentX = startX;
         int currentY = startY;

@@ -88,7 +88,7 @@ public class GUILauncher {
         frame.pack();
         frame.setVisible(true);
 
-        GridScenarioGenerator scengen = new GridScenarioGenerator(42, sim);
+        GridScenarioGenerator scengen = new GridScenarioGenerator(42, sim, new NorthFirst());
 
 
         Vehicle[] scenario = scengen.generateScenario(25, 1);

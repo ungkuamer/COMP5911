@@ -29,7 +29,7 @@ public class Vehicle implements Runnable {
     public long startTime;
     public long endTime;
 
-    public Vehicle(int startX, int startY, int destX, int destY, int timePerSquare, NorthFirst nf, Simulation sim) {
+    public Vehicle(int startX, int startY, int destX, int destY, int timePerSquare, PathFinder pf, Simulation sim) {
         this.startX = startX;
         this.startY = startY;
         this.currentX = startX;
@@ -40,7 +40,7 @@ public class Vehicle implements Runnable {
         this.sim = sim;
         this.grid = sim.getGrid();
         this.logArea = sim.getLogger();
-        this.path = nf.findNorthFirstPath(grid, startX, startY, destX, destY);
+        this.path = pf.findPath(grid, startX, startY, destX, destY);
         this.color = generateRandomColor();
     }
 

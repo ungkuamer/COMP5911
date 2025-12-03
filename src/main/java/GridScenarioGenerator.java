@@ -16,15 +16,16 @@ public class GridScenarioGenerator{
     Grid grid;
     Simulation sim;
     Random rnd;
+    PathFinder strategy;
 
 
 
-
-    public GridScenarioGenerator(long seed, Simulation sim){
+    public GridScenarioGenerator(long seed, Simulation sim, PathFinder strategy) {
 
         this.sim=sim;
         this.grid=sim.getGrid();
         rnd = new Random(seed);
+        this.strategy = strategy;
 
     }
 
@@ -61,7 +62,7 @@ public class GridScenarioGenerator{
             int timePerSq = 1 + rnd.nextInt(10);
                 
             
-            scenario[i]= new Vehicle(startX, startY, destX, destY, timePerSq, new NorthFirst(), sim);
+            scenario[i]= new Vehicle(startX, startY, destX, destY, timePerSq, this.strategy, sim);
 
 
         }
@@ -103,7 +104,7 @@ public class GridScenarioGenerator{
             int timePerSq = 1 + rnd.nextInt(10);
 
 
-            List<int[]> path = new NorthFirst().findNorthFirstPath(grid,startX, startY, destX, destY);
+            List<int[]> path = this.strategy.findPath(grid,startX, startY, destX, destY);
 
             if(i==0)  {
 
